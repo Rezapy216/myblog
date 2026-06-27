@@ -14,6 +14,8 @@ class Post(models.Model):
     publishd_date = models.DateTimeField(null=True, blank=True)
     updated_date = models.DateTimeField(auto_now=True)
     counted_views = models.IntegerField(default=0) 
+    comments = models.IntegerField(default=0)
+    status = models.BooleanField(default=0)
 
     def __str__(self):
         return f'{self.id}, {self.title}'
