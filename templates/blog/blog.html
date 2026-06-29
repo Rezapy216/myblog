@@ -17,7 +17,7 @@
         </div>
       </section>
     </div>
-    
+
     <!-- Banner Ends Here -->
 
     <section class="call-to-action">
@@ -107,18 +107,14 @@
                     </div>
                     <div class="content">
                       <ul>
-                        <li><a href="post-details.html">
-                          <h5>Vestibulum id turpis porttitor sapien facilisis scelerisque</h5>
-                          <span>May 31, 2020</span>
-                        </a></li>
-                        <li><a href="post-details.html">
-                          <h5>Suspendisse et metus nec libero ultrices varius eget in risus</h5>
-                          <span>May 28, 2020</span>
-                        </a></li>
-                        <li><a href="post-details.html">
-                          <h5>Swag hella echo park leggings, shaman cornhole ethical coloring</h5>
-                          <span>May 14, 2020</span>
-                        </a></li>
+                        {% for p in post %}
+                          <li>
+                            <a href="{% url 'blog:post-details' pid=p.id %}">
+                              <h5>{{ p.title }}</h5>
+                              <span>{{ p.published_date|date:"M d, Y" }}</span>
+                            </a>
+                          </li>
+                        {% endfor %}
                       </ul>
                     </div>
                   </div>
@@ -166,4 +162,3 @@
     </section>
 
 {% endblock %}
-   
