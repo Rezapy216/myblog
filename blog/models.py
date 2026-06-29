@@ -11,7 +11,7 @@ class Post(models.Model):
         verbose_name="author"
     )
     created_date = models.DateTimeField(auto_now_add=True)
-    publishd_date = models.DateTimeField(null=True, blank=True)
+    published_date = models.DateTimeField(null=True, blank=True)
     updated_date = models.DateTimeField(auto_now=True)
     counted_views = models.IntegerField(default=0) 
     comments = models.IntegerField(default=0)
