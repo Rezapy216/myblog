@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+ <div class="col-lg-12" >
+    <div class="sidebar-item tags" style="margin:20px 0 15px 0 ">
+        <div class="sidebar-heading">
+            <h2>Tag Clouds</h2>
+        </div>
+        <div class="content">
+            <ul>
+                <!-- fetch all categories from database -->
+                {% for cat in categories %}
+                <li><a href="#">{{cat}}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
