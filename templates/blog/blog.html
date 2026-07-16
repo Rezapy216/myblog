@@ -1,52 +1,63 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load blog_tags %}
 {% block content %}
-    <!-- Page Content -->
-    <!-- Banner Starts Here -->
-    <div class="heading-page header-text">
-      <section class="page-heading">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-12">
-              <div class="text-content">
-                <h4>Recent Posts</h4>
-                <h2>Our Recent Blog Entries</h2>
-              </div>
+  <!-- Page Content -->
+  <!-- Banner Starts Here -->
+  <div class="heading-page header-text">
+    <section class="page-heading">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="text-content">
+              <h4>Recent Posts</h4>
+              <h2>Our Recent Blog Entries</h2>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+  </div>
 
-    <!-- Banner Ends Here -->
-    <section class="blog-posts grid-system">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-8">
-            <div class="all-blog-posts">
-              <div class="row">
-                {%for post in post%}
+  <!-- Banner Ends Here -->
+  <section class="blog-posts grid-system">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="all-blog-posts">
+            <div class="row">
+            {% for post in posts %}
                 <div class="col-lg-6">
                   <div class="blog-post">
                     <div class="blog-thumb">
-                      <img src="{% static 'assets/images/blog-thumb-01.jpg' %}" alt="">
+                      <img src="{% static 'assets/images/blog-thumb-01.jpg' %}" alt="" />
                     </div>
                     <div class="down-content">
                       <span>Lifestyle</span>
-                      <a href="post-details.html"><h4>{{post.title}}</h4></a>
+                      <a href="{% url 'blog:post-details' pid=post.id %}"><h4>{{ post.title }}</h4></a>
                       <ul class="post-info">
-                        <li><a href="#">{{post.author}}</a></li>
-                        <li><a href="#">{{post.published_date|date:"D / M / Y"}}</a></li>
-                        <li><a href="#">{{post.comments}} Comments</a></li>
+                        <li>
+                          <a href="{% url 'blog:author' author_username=post.author.username %}">{{ post.author }}</a>
+                        </li> <!-- filter posts by author -->
+                        <li>
+                          <a href="#">{{ post.published_date|date:'D / M / Y' }}</a>
+                        </li>
+                        <li>
+                          <a href="#">{{ post.comments }} Comments</a>
+                        </li>
                       </ul>
-                      <p>{{post.content}}</p>
+                      <p>{{ post.content }}</p>
                       <div class="post-options">
                         <div class="row">
                           <div class="col-lg-12">
                             <ul class="post-tags">
-                              <li><i class="fa fa-tags"></i></li>
+                              <li>
+                                <i class="fa fa-tags"></i>
+                              </li>
                               {% for cat in post.category.all %}
-                              <li><a href="#">{{cat}} </a> {% if not forloop.last %},{% endif %} </li>
+                                <li>
+                                  <a href="{% url 'blog:category' cat_name=cat.name %}">{{ cat }}</a> {% if not forloop.last %},{% endif %}
+                                </li>
                               {% endfor %}
                             </ul>
                           </div>
@@ -55,29 +66,49 @@
                     </div>
                   </div>
                 </div>
-                {%endfor%}
-                <div class="col-lg-12">
-                  <ul class="page-numbers">
-                    <li><a href="#">1</a></li>
-                    <li class="active"><a href="#">2</a></li>
-                    <li><a href="#">3</a></li>
-                    <li><a href="#"><i class="fa fa-angle-double-right"></i></a></li>
-                  </ul>
-                </div>
+              {% endfor %}
               </div>
+
+            <div class="col-lg-12">
+              <ul class="page-numbers">
+                {% if posts.has_previous %}
+                <li>
+                  <a href="?page={{ posts.previous_page_number }}"><i class="fa fa-angle-left"></i></a>
+                </li>
+                {% endif %}
+
+                {% for i in posts.paginator.page_range %}
+                {% if posts.number == i %}
+                <li class="active">
+                  <a href="?page={{i}}">{{i}}</a>
+                </li>
+                {% else %}
+                 <li>
+                  <a href="?page={{i}}">{{i}}</a>
+                </li>
+                {% endif %}
+
+                {% endfor %}
+                {% if posts.has_next %}
+                <li>
+                  <a href="?page={{ posts.next_page_number }}"><i class="fa fa-angle-right"></i></a>
+                </li>
+                {% endif %}
+
+              </ul>
             </div>
           </div>
-          <div class="col-lg-4">
-            <div class="sidebar">
-              <div class="row">
-                {% include 'recent-posts-sidebar.html' %}
-                {% include 'ads-sidebar.html' %}
-                {% include 'tags-sidebar.html' %}
-              </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sidebar">
+            <div class="row">
+              {% include 'recent-posts-sidebar.html' %}
+              {% include 'ads-sidebar.html' %}
+              {% sidebar_tags %}
             </div>
           </div>
         </div>
       </div>
-    </section>
-
+    </div>
+  </section>
 {% endblock %}
