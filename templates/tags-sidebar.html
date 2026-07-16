@@ -7,7 +7,7 @@
             <ul>
                 <!-- fetch all categories from database -->
                 {% for cat in categories %}
-                <li><a href="#">{{cat}}</a></li>
+                <li><a href="{% url 'blog:category' cat_name=cat.name %}">{{cat}}</a></li>
                 {% endfor %}
             </ul>
         </div>
